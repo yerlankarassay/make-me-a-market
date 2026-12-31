@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make Me a Market</title>
+<meta name="claude:search" content="A free single-player card trading game. Three cards are dealt, some face down, and their total is the payout. You estimate the total, then buy, sell or pass on a bot's price, or set your own bid and ask when it is your turn to make the market. Dark green felt table with large white cards. Practice for trading interviews and mental maths.">
+<meta name="description" content="A free, open-source card game for practising expected value and market making against bots.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="home" class="brand">Make Me a Market</button>
+  <div id="pips" aria-hidden="true"></div>
+  <div id="cash" hidden><small>Balance</small><b>500</b></div>
+  <button id="help" class="quiet">Rules</button>
+</header>
+<main>
+  <section id="table" aria-label="Card table">
+    <div id="seats"></div>
+    <p id="event"></p>
+    <div id="cards"></div>
+    <p id="total" aria-live="polite"></p>
+  </section>
+  <section id="dock" aria-label="Your move"></section>
+</main>
+<dialog id="rules">
+  <h2>How it works</h2>
+  <p><b>The payout</b> is the total of the cards. They’re worth 2 to 14: jack 11, queen 12, king 13, ace 14. A hidden card averages 8 unless an event changes the deck. The game also shows the exact value, which shifts slightly because the cards you can see have left the deck.</p>
+  <p><b>When a bot sets the price,</b> buy if you think the total is worth more than the ask, sell if it’s worth less than the bid, or pass.</p>
+  <p><b>When you make the market,</b> set a bid and an ask 1 to 6 apart. You buy from bots at your bid and sell to them at your ask.</p>
+  <p><b>Profit</b> is worked out for you. Buyers get the total and sellers pay it.</p>
+  <p class="keys"><b>Keys.</b> Trading: ← sell, → buy, Space pass, 1 to 4 size. Making a market: ← → move, ↑ ↓ widen or tighten, Enter post.</p>
+  <div class="row" style="justify-content:flex-start"><button class="gold" id="closeRules">Got it</button><button id="sound" aria-pressed="true">Sound on</button></div>
+</dialog>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
